@@ -427,16 +427,16 @@ export function BookingFlow() {
             {sessionType === "org-intro" ? (
               <>
                 <div className="sm:col-span-2">
-                  <TextField name="organization" label={t.form.fields.organization} autoComplete="organization" value={form.organization} onChange={(e) => set("organization", e.target.value)} error={errors.organization} />
+                  <TextField name="organization" optional label={t.form.fields.organization} autoComplete="organization" value={form.organization} onChange={(e) => set("organization", e.target.value)} error={errors.organization} />
                 </div>
                 <div className="sm:col-span-2">
-                  <ChoiceField name="sector" legend={t.form.fields.sector} options={t.form.sectors} value={form.sector as never} onChange={(v) => set("sector", v)} error={errors.sector} />
+                  <ChoiceField name="sector" optional legend={t.form.fields.sector} options={t.form.sectors} value={form.sector as never} onChange={(v) => set("sector", v)} error={errors.sector} />
                 </div>
                 <div className="sm:col-span-2">
-                  <ChoiceField name="employees" legend={t.form.fields.employees} options={t.form.employeeRanges} value={form.employees as never} onChange={(v) => set("employees", v)} error={errors.employees} />
+                  <ChoiceField name="employees" optional legend={t.form.fields.employees} options={t.form.employeeRanges} value={form.employees as never} onChange={(v) => set("employees", v)} error={errors.employees} />
                 </div>
                 <div className="sm:col-span-2">
-                  <ChoiceField name="solution" layout="tiles" legend={t.form.fields.solution} options={t.form.solutions} value={form.solution as never} onChange={(v) => set("solution", v)} error={errors.solution} />
+                  <ChoiceField name="solution" optional layout="tiles" legend={t.form.fields.solution} options={t.form.solutions} value={form.solution as never} onChange={(v) => set("solution", v)} error={errors.solution} />
                 </div>
               </>
             ) : (

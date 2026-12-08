@@ -42,7 +42,7 @@ function describe(input: BookingInput, phone: string) {
   }
   if (input.notes) rows.push(["notes", L.notes, input.notes]);
   if (input.timeZone) rows.push(["timeZone", L.timeZone, input.timeZone]);
-  return rows;
+  return rows.filter(([, , value]) => value !== "");
 }
 
 export async function createBooking(
