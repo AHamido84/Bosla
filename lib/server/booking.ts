@@ -32,7 +32,7 @@ function describe(input: BookingInput, phone: string) {
   ];
   if (input.sessionType === "org-intro") {
     rows.push(
-      ["organization", L.organization, input.organization],
+      ["organization", L.organization, input.organization || "—"],
       ["sector", L.sector, labelOf(t.form.sectors, input.sector)],
       ["employees", L.employees, labelOf(t.form.employeeRanges, input.employees)],
       ["solution", L.solution, labelOf(t.form.solutions, input.solution)],

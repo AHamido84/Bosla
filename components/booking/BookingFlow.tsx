@@ -427,7 +427,7 @@ export function BookingFlow() {
             {sessionType === "org-intro" ? (
               <>
                 <div className="sm:col-span-2">
-                  <TextField name="organization" label={t.form.fields.organization} autoComplete="organization" value={form.organization} onChange={(e) => set("organization", e.target.value)} error={errors.organization} />
+                  <TextField name="organization" optional label={t.form.fields.organization} autoComplete="organization" value={form.organization} onChange={(e) => set("organization", e.target.value)} error={errors.organization} />
                 </div>
                 <div className="sm:col-span-2">
                   <ChoiceField name="sector" legend={t.form.fields.sector} options={t.form.sectors} value={form.sector as never} onChange={(v) => set("sector", v)} error={errors.sector} />
