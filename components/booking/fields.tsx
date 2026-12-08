@@ -100,6 +100,7 @@ export function ChoiceField<V extends string>({
   onChange,
   error,
   layout = "pills",
+  optional,
 }: {
   name: string;
   legend: string;
@@ -108,12 +109,13 @@ export function ChoiceField<V extends string>({
   onChange: (v: V) => void;
   error?: string;
   layout?: "pills" | "tiles";
+  optional?: boolean;
 }) {
   const errId = `${name}-error`;
   return (
     <fieldset aria-describedby={error ? errId : undefined}>
       <legend className="label">
-        <LabelText>{legend}</LabelText>
+        <LabelText optional={optional}>{legend}</LabelText>
       </legend>
       <div className={layout === "pills" ? "flex flex-wrap gap-2" : "grid gap-2"}>
         {options.map((o, i) => {

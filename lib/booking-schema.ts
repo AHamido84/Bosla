@@ -42,6 +42,9 @@ export function makeBookingSchema(c: Content = t) {
   const v = c.validation;
   const enumOf = <T extends string>(opts: { value: T }[]) =>
     z.enum(opts.map((o) => o.value) as [T, ...T[]], { errorMap: () => ({ message: v.choose }) });
+  /** Optional choice: unanswered arrives as "" or is missing. */
+  const optionalEnum = <T extends string>(opts: { value: T }[]) =>
+    z.union([enumOf(opts), z.literal("")]).optional().default("");
   const text = (min: number, msg: string, max = 120) =>
     z.string({ required_error: v.required, invalid_type_error: v.required }).trim().min(min, msg).max(max, msg);
 
@@ -69,9 +72,9 @@ export function makeBookingSchema(c: Content = t) {
     sessionType: z.literal("org-intro"),
     ...base,
     organization: z.string().trim().max(160, v.organization).optional().default(""),
-    sector: enumOf(c.form.sectors),
-    employees: enumOf(c.form.employeeRanges),
-    solution: enumOf(c.form.solutions),
+    sector: optionalEnum(c.form.sectors),
+    employees: optionalEnum(c.form.employeeRanges),
+    solution: optionalEnum(c.form.solutions),
   });
 
   const individual = z.object({

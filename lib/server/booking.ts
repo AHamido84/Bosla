@@ -32,7 +32,7 @@ function describe(input: BookingInput, phone: string) {
   ];
   if (input.sessionType === "org-intro") {
     rows.push(
-      ["organization", L.organization, input.organization || "—"],
+      ["organization", L.organization, input.organization],
       ["sector", L.sector, labelOf(t.form.sectors, input.sector)],
       ["employees", L.employees, labelOf(t.form.employeeRanges, input.employees)],
       ["solution", L.solution, labelOf(t.form.solutions, input.solution)],
@@ -42,7 +42,7 @@ function describe(input: BookingInput, phone: string) {
   }
   if (input.notes) rows.push(["notes", L.notes, input.notes]);
   if (input.timeZone) rows.push(["timeZone", L.timeZone, input.timeZone]);
-  return rows;
+  return rows.filter(([, , value]) => value !== "");
 }
 
 export async function createBooking(
