@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: t.meta.title,
   description: t.meta.description,
   applicationName: t.brandName,
+  // The booking app must not compete with the main site in search results
+  // (https://www.bawsalat-alinsansa.com). Pages stay crawlable so the noindex is seen.
+  // TODO: once the custom domain book.bawsalat-alinsansa.com is attached to this
+  // Vercel project, set NEXT_PUBLIC_SITE_URL to it and decide whether to keep noindex.
+  robots: { index: false, follow: true },
   openGraph: {
     title: t.meta.title,
     description: t.meta.description,
