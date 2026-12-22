@@ -289,8 +289,8 @@ async function fillOrgForm(page, { email = "client@example.com" } = {}) {
       assert.equal(cols.text_mm961w74, "سارة العتيبي — مديرة الموارد البشرية");
       assert.deepEqual(cols.email_mm96wbf5, { email: "client@example.com", text: "client@example.com" });
       assert.equal(cols.text_mm969rgh, "+966512345678");
-      assert.deepEqual(cols.dropdown_mm965s25, { labels: ["حكومي"] });
-      assert.deepEqual(cols.dropdown_mm96cgte, { labels: ["موقع الحجز"] });
+      assert.deepEqual(cols.color_mma9h5m3, { label: "حكومي" });
+      assert.deepEqual(cols.color_mma9j1z3, { label: "موقع الحجز" });
       const iso = new Date(booked.start).toISOString();
       assert.deepEqual(cols.date_mm96mrk8, { date: iso.slice(0, 10), time: iso.slice(11, 19) });
       for (const s of ["101–500", "أبي أطوّر قيادات الجهة", "نرغب ببرنامج", booked.meet]) {
