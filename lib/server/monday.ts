@@ -21,9 +21,9 @@ export async function syncLeadToMonday(b: BookingWebhookPayload): Promise<void> 
   if (cols.person) values[cols.person] = [c.fullName, c.jobTitle].filter(Boolean).join(" — ");
   if (cols.email && c.email) values[cols.email] = { email: c.email, text: c.email };
   if (cols.phone && c.phone) values[cols.phone] = c.phone;
-  if (cols.sector && c.sector) values[cols.sector] = { labels: [c.sector] };
-  if (cols.source) values[cols.source] = { labels: [monday.sourceLabel] };
-  if (cols.language) values[cols.language] = { labels: [monday.languageLabel] };
+  if (cols.sector && c.sector) values[cols.sector] = { label: c.sector };
+  if (cols.source) values[cols.source] = { label: monday.sourceLabel };
+  if (cols.language) values[cols.language] = { label: monday.languageLabel };
   if (cols.meetingAt) values[cols.meetingAt] = { date: iso.slice(0, 10), time: iso.slice(11, 19) };
   if (cols.status) values[cols.status] = { label: monday.statusLabel };
   if (cols.notes) {

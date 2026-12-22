@@ -287,8 +287,8 @@ Set `MONDAY_API_TOKEN` and `MONDAY_BOARD_ID`. Every booking then becomes an item
 | Name | Organisation (or the person's name) |
 | الشخص / المنصب | Full name — job title |
 | الإيميل · التليفون | Email · phone (+966…) |
-| النشاط | Sector (label created automatically) |
-| المصدر · اللغة | «موقع الحجز» · «العربية» |
+| النشاط (status column) | Sector (label created automatically) |
+| المصدر · اللغة (status columns) | «موقع الحجز» · «العربية» |
 | ميعاد الجلسة | Meeting date and time |
 | ملاحظات | Session, team size, solution, client notes, Meet link, visitor time zone, booking ID |
 

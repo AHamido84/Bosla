@@ -16,12 +16,12 @@ export const monday = {
     email: "email_mm96wbf5" as string | null,
     /** text — E.164 phone */
     phone: "text_mm969rgh" as string | null,
-    /** dropdown — sector label (created on the board if missing) */
-    sector: "dropdown_mm965s25" as string | null,
-    /** dropdown — lead source */
-    source: "dropdown_mm96cgte" as string | null,
-    /** dropdown — language of the site the lead came from */
-    language: "dropdown_mm96j88z" as string | null,
+    /** status — sector label (created on the board if missing) */
+    sector: "color_mma9h5m3" as string | null,
+    /** status — lead source */
+    source: "color_mma9j1z3" as string | null,
+    /** status — language of the site the lead came from */
+    language: "color_mma99rnt" as string | null,
     /** date (with time) — meeting start */
     meetingAt: "date_mm96mrk8" as string | null,
     /** long text — everything else */
@@ -29,7 +29,7 @@ export const monday = {
     /** status — optional initial status label, e.g. "Working on it" (null = leave empty) */
     status: null as string | null,
   },
-  /** Label values written into the dropdowns above. */
+  /** Label values written into the status columns above. */
   sourceLabel: "موقع الحجز",
   languageLabel: "العربية",
   statusLabel: "Working on it",
