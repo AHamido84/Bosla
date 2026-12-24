@@ -71,7 +71,7 @@ export function makeBookingSchema(c: Content = t) {
   const org = z.object({
     sessionType: z.literal("org-intro"),
     ...base,
-    organization: z.string().trim().max(160, v.organization).optional().default(""),
+    organization: text(2, v.organization, 160),
     sector: optionalEnum(c.form.sectors),
     employees: optionalEnum(c.form.employeeRanges),
     solution: optionalEnum(c.form.solutions),

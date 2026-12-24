@@ -197,7 +197,8 @@ async function fillOrgForm(page, { email = "client@example.com" } = {}) {
       ]) {
         assert.ok(await page.getByText(msg).first().isVisible(), `missing: ${msg}`);
       }
-      assert.ok((await page.getByText("يرجى اختيار أحد الخيارات").count()) >= 3);
+      // Sector, employees and solution are optional: no "choose an option" errors.
+      assert.equal(await page.getByText("يرجى اختيار أحد الخيارات").count(), 0);
       await page.locator("#phone").fill("12345");
       await page.getByRole("button", { name: "أكد موعدك" }).click();
       assert.ok(await page.getByText("رقم الجوال السعودي يتكون من 9 أرقام").isVisible());
