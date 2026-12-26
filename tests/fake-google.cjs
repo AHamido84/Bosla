@@ -11,6 +11,9 @@ function startFakeGoogle({ port, calendarId, refreshToken }) {
     inserts: [], // { query, body }
     webhooks: [],
     events: [], // { id, calendarId, start, end, site, status }
+    mondayLeads: [], // rows in the "new leads" group, full shape
+    mondayLog: [], // comments and deletions, in order
+    failUpdateContaining: null, // makes create_update fail for a matching body
     busy: { primary: [] }, // extra busy blocks per calendar id
   };
 
@@ -56,6 +59,31 @@ function startFakeGoogle({ port, calendarId, refreshToken }) {
       if (body.query.includes("create_item")) {
         (state.monday ??= []).push(body.variables);
         return send(res, 200, { data: { create_item: { id: "998877" } } });
+      }
+      const { query, variables } = body;
+      const leads = state.mondayLeads;
+      const slim = (l) => ({ id: l.id, column_values: l.column_values.filter((c) => variables.cols.includes(c.id)) });
+      // The group is served in two pages so the cursor is exercised.
+      if (query.includes("next_items_page")) {
+        return send(res, 200, { data: { next_items_page: { cursor: null, items: leads.slice(1).map(slim) } } });
+      }
+      if (query.includes("items_page")) {
+        const items_page = { cursor: "page-2", items: leads.slice(0, 1).map(slim) };
+        return send(res, 200, { data: { boards: [{ groups: variables.group[0] === "group_mm9ef3ce" ? [{ items_page }] : [] }] } });
+      }
+      if (query.includes("create_update")) {
+        if (state.failUpdateContaining && variables.body.includes(state.failUpdateContaining)) {
+          return send(res, 200, { errors: [{ message: "update rejected" }] });
+        }
+        state.mondayLog.push({ op: "comment", ...variables });
+        return send(res, 200, { data: { create_update: { id: "1" } } });
+      }
+      if (query.includes("delete_item")) {
+        state.mondayLog.push({ op: "delete", ...variables });
+        return send(res, 200, { data: { delete_item: { id: variables.item } } });
+      }
+      if (query.includes("items(ids")) {
+        return send(res, 200, { data: { items: leads.filter((l) => variables.ids.includes(l.id)) } });
       }
       return send(res, 200, { data: { boards: body.variables.ids.includes("5108026540") ? [{ id: "5108026540" }] : [] } });
     }
