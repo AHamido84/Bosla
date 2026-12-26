@@ -18,8 +18,8 @@
   or `"use cache"`.
 - **Content-only requests** ("غيّر المحتوى فقط"): edit `content/ar.ts` only, no layout or logic changes.
   Copy with no slot in the current design: tell the user instead of adding UI.
-- **Before every commit:** `npm run lint`, `npm test` (21), `npx next build`, then
-  `NODE_PATH=$(npm root -g) node tests/e2e.cjs` (20 checks against a fake Google/monday). If copy changes,
+- **Before every commit:** `npm run lint`, `npm test` (25), `npx next build`, then
+  `NODE_PATH=$(npm root -g) node tests/e2e.cjs` (21 checks against a fake Google/monday). If copy changes,
   update the strings the e2e test clicks.
 - **After every push:** poll `GET /api/health` until `config.commit` equals the pushed SHA, then check
   the behaviour on the live site. `/api/health` is the first diagnostic for any Google/monday problem.
@@ -89,6 +89,8 @@
    الوصف، العميل كضيف، `sendUpdates=all`، رابط Meet، لون حسب نوع الجلسة، وعلامة خاصة
    `hcBooking=1` (لحساب الحد اليومي).
 4. **بعد الرد:** إرسال العنصر لـ monday (وwebhook اختياري) — فشلهما لا يُفشل الحجز أبدًا.
+5. **دمج صف «جديد»:** لو للعميل صف في «جديد — لم يتم التواصل» بنفس الإيميل أو الجوال، تُنقل ملاحظاته وبياناته
+   وتعليقاته إلى كومنت على صف الحجز ثم يُحذف (يبقى في سلة monday 30 يومًا). الصف الذي فيه ملفات أو subitems يُنسخ ولا يُحذف.
 
 ---
 
@@ -176,8 +178,8 @@
 | الأمر | الوظيفة |
 |---|---|
 | `npm run dev:mock` | تشغيل محلي بتقويم وهمي |
-| `npm test` | 21 اختبار وحدة (حسابات المواعيد عبر الرياض/القاهرة/برلين/لوس أنجلوس، الجوال، .ics) |
-| `npm run test:e2e` | 20 اختبار شامل: السيرفر الحقيقي + كود Google الحقيقي ضد Google وهمي |
+| `npm test` | 25 اختبار وحدة (حسابات المواعيد عبر الرياض/القاهرة/برلين/لوس أنجلوس، الجوال، .ics) |
+| `npm run test:e2e` | 21 اختبار شامل: السيرفر الحقيقي + كود Google الحقيقي ضد Google وهمي |
 | `npm run google:token` | استخراج refresh token وقائمة التقاويم |
 | `npm run package` | بناء فولدر `deploy/` + `deploy.zip` للنشر على أي استضافة Node 20+ |
 

@@ -292,6 +292,11 @@ Set `MONDAY_API_TOKEN` and `MONDAY_BOARD_ID`. Every booking then becomes an item
 | ميعاد الجلسة | Meeting date and time |
 | ملاحظات | Session, team size, solution, client notes, Meet link, visitor time zone, booking ID |
 
+**Earlier rows of the same client.** If the client already has rows in «جديد — لم يتم التواصل» with the same email or
+phone, each row's notes, columns and comments are copied into a comment on the booking item, then the row is deleted
+(monday's recycle bin keeps it for 30 days). A row with files or subitems is copied but not deleted. Turn this off with
+`newLeadsGroupId: null` in `config/monday.ts`.
+
 - **Token:** in monday, click your avatar → **Developers** → **My access tokens** → copy.
   The token acts as that user, and the board is private, so that user must be a member of it.
   If possible, use a dedicated user who can only access this board.

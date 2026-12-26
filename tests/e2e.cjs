@@ -68,6 +68,19 @@ async function fillOrgForm(page, { email = "client@example.com" } = {}) {
 
 (async () => {
   const fake = await startFakeGoogle({ port: G_PORT, calendarId: CAL, refreshToken: "test-refresh" });
+  const lead = (id, { email = "", phone = "", notes = "", ...rest }) => ({
+    id, name: `lead ${id}`, created_at: "2026-12-24T17:59:23Z", assets: [], subitems: [], updates: [],
+    column_values: [["email_mm96wbf5", email], ["text_mm969rgh", phone], ["long_text_mm96yvmy", notes]].map(([cid, text]) => ({ id: cid, text, column: { title: cid } })),
+    ...rest,
+  });
+  fake.state.mondayLeads = [
+    lead("101", { email: "Client@Example.com", notes: "ملاحظة أولى" }),
+    lead("100", { email: "someone@else.com", phone: "0599999999" }),
+    lead("102", { phone: "051 234 5678", updates: [{ text_body: "اتصلنا وطلب موعد", created_at: "2026-12-25T10:00:00Z", creator: { name: "x" }, assets: [], replies: [] }] }),
+    lead("103", { phone: "+966512345678", assets: [{ id: "7" }] }),
+    lead("104", { phone: "+966512345678", notes: "FAIL-ME" }),
+  ];
+  fake.state.failUpdateContaining = "FAIL-ME";
   // The owner's primary calendar has a busy block → must also block slots.
   const env = {
     ...process.env,
@@ -297,6 +310,24 @@ async function fillOrgForm(page, { email = "client@example.com" } = {}) {
       for (const s of ["101–500", "أبي أطوّر قيادات الجهة", "نرغب ببرنامج", booked.meet]) {
         assert.ok(cols.long_text_mm96yvmy.text.includes(s), `notes missing ${s}`);
       }
+    });
+
+    await step("monday.com: earlier rows of the same client become comments, then are deleted", async () => {
+      let st;
+      for (let i = 0; i < 30; i++) {
+        st = await (await fetch(`http://127.0.0.1:${G_PORT}/__state`)).json();
+        if (st.mondayLog.length >= 5) break;
+        await new Promise((r) => setTimeout(r, 200));
+      }
+      await new Promise((r) => setTimeout(r, 500)); // anything extra would show up now
+      st = await (await fetch(`http://127.0.0.1:${G_PORT}/__state`)).json();
+      assert.deepEqual(
+        st.mondayLog.map((l) => [l.op, l.item]),
+        [["comment", "998877"], ["delete", "101"], ["comment", "998877"], ["delete", "102"], ["comment", "998877"]],
+        "other client untouched, row with files kept, row whose comment failed kept",
+      );
+      assert.ok(st.mondayLog[0].body.includes("ملاحظة أولى"));
+      assert.ok(st.mondayLog[2].body.includes("اتصلنا وطلب موعد"), "the row's own comments are carried over");
     });
 
     await step("race: slot taken meanwhile → friendly message + slots refresh", async () => {

@@ -9,6 +9,11 @@
 export const monday = {
   /** Group new leads land in («ردود وحجوزات»). Override with MONDAY_GROUP_ID. */
   groupId: "group_mm96fs4",
+  /**
+   * «جديد — لم يتم التواصل». When someone books, their rows here (same email or phone) become
+   * comments on the booking item and are deleted. null = leave them alone.
+   */
+  newLeadsGroupId: "group_mm9ef3ce" as string | null,
   columns: {
     /** text — "Full name — Job title" */
     person: "text_mm961w74" as string | null,
